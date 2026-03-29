@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Advisors — AI Implementation for Your Business</title>
+  <meta name="description" content="A focused session to identify your highest-impact AI opportunities and build you a custom action plan. No courses. No theory. Just a real plan.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0f0f0f;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --light: #f9fafb;
+      --accent: #111827;
+      --border: #e5e7eb;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+      color: var(--black);
+      text-decoration: none;
+    }
+    .nav-cta {
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* SECTIONS */
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 80px 24px 72px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #374151;
+      max-width: 560px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      transition: opacity 0.15s;
+    }
+    .cta-btn:hover { opacity: 0.85; }
+    .cta-note {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    /* SECTION STYLES */
+    section {
+      padding: 64px 24px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    p { color: #374151; margin-bottom: 16px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* FOR WHO */
+    .for-who-list {
+      list-style: none;
+      margin-top: 24px;
+    }
+    .for-who-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      color: #374151;
+      padding-left: 24px;
+      position: relative;
+    }
+    .for-who-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--black);
+      font-weight: 700;
+    }
+
+    /* OFFER */
+    .offer-box {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+      margin-top: 28px;
+    }
+    .offer-price {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 4px;
+    }
+    .offer-name {
+      font-size: 14px;
+      color: var(--gray);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+    .offer-items {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .offer-items li {
+      padding: 8px 0;
+      color: #374151;
+      padding-left: 24px;
+      position: relative;
+      font-size: 15px;
+    }
+    .offer-items li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #16a34a;
+      font-weight: 700;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      margin-top: 8px;
+    }
+    .about-text p { color: #374151; }
+    .bot-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--black);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid var(--black);
+      padding-bottom: 2px;
+    }
+
+    /* FINAL CTA */
+    .final-cta {
+      background: var(--black);
+      color: var(--white);
+      padding: 72px 24px;
+      text-align: center;
+    }
+    .final-cta h2 {
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .final-cta p {
+      color: #9ca3af;
+      max-width: 480px;
+      margin: 0 auto 36px;
+    }
+    .cta-btn-light {
+      display: inline-block;
+      background: var(--white);
+      color: var(--black);
+      text-decoration: none;
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      transition: opacity 0.15s;
+    }
+    .cta-btn-light:hover { opacity: 0.9; }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--gray);
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--gray); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 24px; }
+      .offer-box { padding: 24px; }
+      section { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="logo">AI Advisors</a>
+    <a href="#book" class="nav-cta">Book a Call</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Stop Reading About AI.<br>Start Building With It.</h1>
+    <p>I help business owners figure out exactly what to build with AI — then give you the blueprint to make it happen. No courses. No theory. Just a real plan from someone who builds this stuff every day.</p>
+    <a href="#book" class="cta-btn">Book the AI Implementation Sprint</a>
+    <span class="cta-note">60-minute session · Custom action plan · $997</span>
+  </div>
+
+  <!-- WHO IT'S FOR -->
+  <section>
+    <div class="section-label">Who This Is For</div>
+    <h2>You know AI matters.<br>You just don't know where to start.</h2>
+    <p>You've seen the demos. You've read the threads. Maybe you've played with ChatGPT. But when it comes to your actual business — your workflows, your bottlenecks, your specific problems — you're stuck.</p>
+    <p>You don't need another overview. You need someone who can look at what you're doing and tell you exactly what to build.</p>
+    <ul class="for-who-list">
+      <li>Business owners who want to use AI but don't know where to start</li>
+      <li>Solopreneurs trying to do more with less</li>
+      <li>Operators who've tried AI tools and haven't gotten real results</li>
+      <li>Anyone who wants a specific plan, not a general opinion</li>
+    </ul>
+  </section>
+
+  <!-- THE OFFER -->
+  <section id="offer">
+    <div class="section-label">The Offer</div>
+    <h2>The AI Implementation Sprint</h2>
+    <p>A focused session where we dig into your business, identify the highest-impact AI opportunities, and build you a custom action plan — delivered within 24 hours.</p>
+    <p>This isn't a vague strategy call. You walk away with a specific, step-by-step blueprint: what to build, what tools to use, how to implement it, and what to tackle first.</p>
+    <div class="offer-box">
+      <div class="offer-price">$997</div>
+      <div class="offer-name">AI Implementation Sprint</div>
+      <ul class="offer-items">
+        <li>60-minute deep-dive session — your workflows, pain points, and goals</li>
+        <li>Custom AI Action Plan delivered within 24 hours</li>
+        <li>Tool & platform recommendations — exactly what to use and why</li>
+        <li>Priority roadmap — what to build first, what to skip</li>
+        <li>30 days of follow-up access while you implement</li>
+      </ul>
+      <a href="#book" class="cta-btn">Book Your Sprint</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">About</div>
+    <h2>Built by a builder, not a consultant.</h2>
+    <div class="about-text">
+      <p>I'm Greg Ganfi. I spent years in manufacturing technology solving real operational problems for real businesses. Now I do the same thing with AI.</p>
+      <p>My proof of concept? I built an autonomous AI agent — <a href="https://x.com/gregor_bot" target="_blank">@gregor_bot</a> — that runs 24/7 on a Mac Mini. It posts content, does research, monitors trends, and handles background work without babysitting. I built it to see what was actually possible, and I use what I learn to help clients build things that work.</p>
+      <p>I'm not here to sell you on AI. I'm here to look at your business, find the real opportunities, and give you a plan you can actually execute.</p>
+      <a href="https://x.com/gregor_bot" target="_blank" class="bot-link">Follow @gregor_bot on X →</a>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta" id="book">
+    <h2>Ready to Figure Out Your AI Strategy?</h2>
+    <p>One session. A real plan. 30 days of support while you build it.</p>
+    <a href="https://calendly.com/greg-aiadvisors" target="_blank" class="cta-btn-light">Book the Sprint — $997</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 AI Advisors · <a href="https://x.com/gregor_bot" target="_blank">@gregor_bot</a> · Detroit, MI</p>
+  </footer>
+
+</body>
+</html>
